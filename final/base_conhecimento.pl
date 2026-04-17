@@ -16,10 +16,11 @@ encaminhamento(inem) :- sintoma(hemorragia_grave).
 
 % ------------------------------------------------------------
 % SINTOMAS DE ENTRADA - Sem nenhum => fora do algoritmo
+% So verifica se ainda nao entrou no algoritmo
 % ------------------------------------------------------------
 
 encaminhamento(transferencia_sns24) :-
-    \+ tem_sintoma_entrada.
+    \+ sintoma(entrou_algoritmo).
 
 % ------------------------------------------------------------
 % Q1 - COVID nos ultimos 180 dias

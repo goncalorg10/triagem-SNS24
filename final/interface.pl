@@ -48,21 +48,17 @@ pre_triagem :-
 
 sintomas_entrada :-
     write('--- Sintomas de entrada ---'), nl, nl,
-    pergunta(tosse, 'Tem tosse?'),
-    ( sintoma(tosse) -> algoritmo ;
-        pergunta(febre, 'Tem febre?'),
-        ( sintoma(febre) -> algoritmo ;
-            pergunta(falta_de_ar, 'Tem falta de ar ou dispneia?'),
-            ( sintoma(falta_de_ar) -> algoritmo ;
-                pergunta(alteracao_olfato, 'Tem alteracao de olfato?'),
-                ( sintoma(alteracao_olfato) -> algoritmo ;
-                    pergunta(alteracao_paladar, 'Tem alteracao de paladar?'),
-                    ( sintoma(alteracao_paladar) -> algoritmo ;
-                        dar_resultado
-                    )
-                )
-            )
-        )
+    write('Tem pelo menos um dos seguintes sintomas?'), nl,
+    write('  - Tosse'), nl,
+    write('  - Febre'), nl,
+    write('  - Falta de ar ou dispneia'), nl,
+    write('  - Alteracao de olfato'), nl,
+    write('  - Alteracao de paladar'), nl,
+    pergunta(tem_sintoma_entrada, ''),
+    ( sintoma(tem_sintoma_entrada) ->
+        algoritmo
+    ;
+        dar_resultado
     ).
 
 
@@ -71,6 +67,7 @@ sintomas_entrada :-
 % ============================================================
 
 algoritmo :-
+    assertz(sintoma(entrou_algoritmo)),
     nl,
     write('--- Algoritmo de triagem ---'), nl, nl,
     questao_1.
