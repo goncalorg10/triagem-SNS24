@@ -62,7 +62,7 @@ caso(14, [entrou_algoritmo, outros_sintomas, condicao_risco], adr_su).
 caso(15, [entrou_algoritmo, outros_sintomas], adr_csp).
 
 % Caso 16: Condicao de risco sem outros sintomas => ADR-CSP
-caso(16, [entrou_algoritmo, febre, condicao_risco], adr_csp).
+caso(16, [entrou_algoritmo, condicao_risco], adr_csp).
 
 % Caso 17: Perda de olfato com causa conhecida => Transferencia
 caso(17, [entrou_algoritmo, perda_olfato, causa_conhecida_olfato], transferencia_sns24).
@@ -81,6 +81,18 @@ caso(21, [entrou_algoritmo, perda_olfato, passou_bloco_covid, teste_positivo_rec
 
 % Caso 22: Sem teste positivo => Autocuidado com seguimento
 caso(22, [entrou_algoritmo, perda_olfato, passou_bloco_covid], autocuidado_seguimento).
+
+% Caso 23: Dificuldade respiratoria grave => INEM (pre-triagem)
+caso(23, [dificuldade_respiratoria_grave], inem).
+
+% Caso 24: Febre leve sem agravantes => passa para respiratorio
+caso(24, [entrou_algoritmo, febre, passou_bloco_social, condicoes_casa], autocuidado).
+
+% Caso 25: Tosse nova sem expectoracao => passa para outros sintomas
+caso(25, [entrou_algoritmo, tosse_nova, passou_bloco_social, condicoes_casa], autocuidado).
+
+% Caso 26: Perda olfato sem causa conhecida => vai para teste COVID
+caso(26, [entrou_algoritmo, perda_olfato, passou_bloco_covid], autocuidado_seguimento).
 
 % ------------------------------------------------------------
 % PREDICADOS DE TESTE
