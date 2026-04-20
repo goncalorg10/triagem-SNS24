@@ -5,11 +5,10 @@
 
 :- consult('base_conhecimento.pl').
 :- consult('base_dados.pl').
+:- consult('regras_geradas.pl').
 
 % ------------------------------------------------------------
-% INFERENCIA SIMPLES
-% Percorre as regras da base de conhecimento e devolve
-% o primeiro encaminhamento cujas condicoes estao satisfeitas
+% INFERENCIA PRINCIPAL (usa regras manuais - Parte A)
 % ------------------------------------------------------------
 
 inferir(Resultado) :-
@@ -18,22 +17,16 @@ inferir(Resultado) :-
 inferir(sem_resultado).
 
 % ------------------------------------------------------------
-% INFERENCIA COM EXPLICACAO (P1MAX)
-% Devolve o resultado E lista os factos que levaram a ele
+% INFERENCIA COM REGRAS GERADAS (usa ML - Parte B)
 % ------------------------------------------------------------
 
-inferir_com_explicacao(Resultado, Explicacao) :-
-    encaminhamento(Resultado), !,
-    findall(S, sintoma(S), Sintomas),
-    format(atom(Explicacao),
-        'Resultado: ~w~nFactos utilizados: ~w',
-        [Resultado, Sintomas]).
+inferir_ml(Resultado) :-
+    encaminhamento_ml(Resultado), !.
 
-inferir_com_explicacao(sem_resultado, 'Nao foi possivel determinar encaminhamento.').
+inferir_ml(sem_resultado).
 
 % ------------------------------------------------------------
 % LIMPAR SESSAO
-% Apaga todos os factos da triagem anterior
 % ------------------------------------------------------------
 
 limpar :-

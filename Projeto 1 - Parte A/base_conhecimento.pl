@@ -110,16 +110,16 @@ encaminhamento(transferencia_sns24) :-
     sintoma(causa_conhecida_olfato).
 
 % ------------------------------------------------------------
-% BLOCO DO PALADAR (Q20 a Q21)
+% BLOCO DO PALADAR (Q18 a Q19)
 % ------------------------------------------------------------
 
-% Q21: Perda de paladar COM causa conhecida => transferencia
+% Q19: Perda de paladar COM causa conhecida => transferencia
 encaminhamento(transferencia_sns24) :-
     sintoma(perda_paladar),
     sintoma(causa_conhecida_paladar).
 
 % ------------------------------------------------------------
-% BLOCO SOCIAL (Q22)
+% BLOCO SOCIAL (Q20)
 % So dispara quando veio do bloco do olfato/paladar sem causa conhecida
 % ou quando passou por todos os outros blocos sem resultado
 % ------------------------------------------------------------
@@ -135,7 +135,7 @@ encaminhamento(adr_csp) :-
     \+ sintoma(condicoes_casa).
 
 % ------------------------------------------------------------
-% BLOCO TESTE COVID (Q24)
+% BLOCO TESTE COVID (Q21)
 % So dispara quando veio do olfato/paladar sem causa conhecida
 % ------------------------------------------------------------
 

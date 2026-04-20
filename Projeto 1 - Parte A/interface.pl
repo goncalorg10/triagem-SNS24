@@ -92,6 +92,7 @@ questao_1 :-
 % Sim => ADR-SU
 % Nao => Q3
 questao_2 :-
+    nl, write('--- Bloco da febre ---'), nl, nl,
     pergunta(febre_muito_alta, 'Q2: Febre muito alta? (axilar >= 40C ou retal >= 41C)'),
     ( sintoma(febre_muito_alta) ->
         assertz(sintoma(febre)),
@@ -146,7 +147,8 @@ questao_7 :-
 
 questao_8 :-
     nl, write('--- Bloco respiratorio ---'), nl, nl,
-    pergunta(dispneia, 'Q8: Tem falta de ar ou dificuldade em respirar?'),
+    pergunta(dispneia, 
+        'Q8: Tem falta de ar ou dificudade em respirar? (dispneia)'),
     ( sintoma(dispneia) -> dar_resultado ; questao_9 ).
 
 % Q9 - Garganta a fechar ou lingua inchada?
@@ -202,11 +204,11 @@ questao_13 :-
     pergunta(outros_sintomas, ''),
     ( sintoma(outros_sintomas) -> questao_14 ; questao_15 ).
 
-% Q14 - Tem sinais de gravidade ou condicao de risco?
+% Q14 - Tem condicao de risco?
 % Sim => ADR-SU
 % Nao => ADR-CSP
 questao_14 :-
-    write('Q14: Tem sinais de gravidade ou condicao de risco?'), nl,
+    write('Q14: Tem alguma condicao de risco?'), nl,
     write('     (gravidez, oncologia, imunodeficiencia, dialise, hemoptises,'),nl,
     write('      doenca cronica, menor de 1 ano)'), nl,
     pergunta(condicao_risco, ''),
@@ -239,7 +241,7 @@ questao_16 :-
         assertz(sintoma(alteracao_olfato)),
         questao_17
     ;
-        questao_20
+        questao_18
     ).
 
 % Q17 - A perda de olfato pode ser explicada por quimio, cirurgia ou traumatismo?
@@ -248,62 +250,62 @@ questao_16 :-
 questao_17 :-
     pergunta(causa_conhecida_olfato,
         'Q17: A perda de olfato foi apos quimioterapia, cirurgia ou traumatismo?'),
-    ( sintoma(causa_conhecida_olfato) -> dar_resultado ; questao_24 ).
+    ( sintoma(causa_conhecida_olfato) -> dar_resultado ; questao_21 ).
 
 
 % ============================================================
-% BLOCO DO PALADAR (Q20 a Q21)
+% BLOCO DO PALADAR (Q18 a Q19)
 % ============================================================
 
-% Q20 - Perda ou alteracao subita do paladar?
-% Sim => Q21
-% Nao => Q22
-questao_20 :-
-    pergunta(perda_paladar, 'Q20: Tem perda ou alteracao subita do paladar?'),
+% Q18 - Perda ou alteracao subita do paladar?
+% Sim => Q19
+% Nao => Q20
+questao_18 :-
+    pergunta(perda_paladar, 'Q18: Tem perda ou alteracao subita do paladar?'),
     ( sintoma(perda_paladar) ->
         assertz(sintoma(alteracao_paladar)),
-        questao_21
+        questao_19
     ;
-        questao_22
+        questao_20
     ).
 
-% Q21 - A perda de paladar pode ser explicada por quimio, cirurgia ou traumatismo?
+% Q19 - A perda de paladar pode ser explicada por quimio, cirurgia ou traumatismo?
 % Sim => Transferencia SNS24
-% Nao => Q24
-questao_21 :-
+% Nao => Q21
+questao_19 :-
     pergunta(causa_conhecida_paladar,
-        'Q21: A perda de paladar foi apos quimioterapia, cirurgia ou traumatismo?'),
-    ( sintoma(causa_conhecida_paladar) -> dar_resultado ; questao_24 ).
+        'Q19: A perda de paladar foi apos quimioterapia, cirurgia ou traumatismo?'),
+    ( sintoma(causa_conhecida_paladar) -> dar_resultado ; questao_21 ).
 
 
 % ============================================================
-% BLOCO SOCIAL (Q22)
+% BLOCO SOCIAL (Q20)
 % ============================================================
 
-% Q22 - Tem condicoes para ficar em casa com seguranca?
+% Q20 - Tem condicoes para ficar em casa com seguranca?
 % Sim => Autocuidado
 % Nao => ADR-CSP
-questao_22 :-
+questao_20 :-
     nl, write('--- Condicoes sociais ---'), nl, nl,
     assertz(sintoma(passou_bloco_social)),
-    write('Q22: Tem condicoes para ficar em casa com seguranca?'), nl,
+    write('Q20: Tem condicoes para ficar em casa com seguranca?'), nl,
     write('     (consegue usar o telefone e tem apoio de alguem)'), nl,
     pergunta(condicoes_casa, ''),
     dar_resultado.
 
 
 % ============================================================
-% BLOCO TESTE COVID (Q24)
+% BLOCO TESTE COVID (Q21)
 % ============================================================
 
-% Q24 - Testou positivo a COVID nos ultimos 10 dias?
+% Q21 - Testou positivo a COVID nos ultimos 10 dias?
 % Sim => Autocuidado sem pedido de teste
 % Nao => Autocuidado com seguimento
-questao_24 :-
+questao_21 :-
     nl, write('--- Teste COVID ---'), nl, nl,
     assertz(sintoma(passou_bloco_covid)),
     pergunta(teste_positivo_recente,
-        'Q24: Testou positivo a COVID nos ultimos 10 dias? (PCR ou TRAg profissional)'),
+        'Q21: Testou positivo a COVID nos ultimos 10 dias? (PCR ou TRAg profissional)'),
     dar_resultado.
 
 
