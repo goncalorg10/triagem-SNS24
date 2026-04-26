@@ -155,7 +155,7 @@ questao_6 :-
 
 questao_7 :-
     pergunta(sinais_meningite,
-        'Q7: Tem cefaleia intensa, rigidez do pescoco, fotofobia ou manchas na pele?'),
+        'Q7: Tem cefaleia intensa, rigidez do pescoco, fotofobia ou manchas na pele? (sinais meningite)'),
     ( sintoma(sinais_meningite) -> dar_resultado ; questao_8 ).
 
 % ============================================================
@@ -332,9 +332,23 @@ pergunta(Facto, Texto) :-
 dar_resultado :-
     nl,
     write('------------------------------------------'), nl,
-    inferir(R),
+    inferir_com_certeza(R, C),
     mostrar_resultado(R),
+    mostrar_certeza(C),
     perguntar_explicacao(R).
+
+% ============================================================
+% MOSTRAR CERTEZA
+%
+% Apresenta o grau de certeza do resultado em percentagem.
+% So mostra se o resultado for valido (nao sem_resultado).
+% ============================================================
+
+mostrar_certeza(0.0) :- !.
+mostrar_certeza(C) :-
+    Percentagem is round(C * 100),
+    format('  Grau de certeza: ~w%~n', [Percentagem]),
+    nl.
 
 % Nao pergunta explicacao se nao ha resultado
 perguntar_explicacao(sem_resultado) :- !.

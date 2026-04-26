@@ -19,6 +19,7 @@
 :- consult('base_conhecimento.pl').
 :- consult('base_dados.pl').
 :- consult('regras_geradas.pl').
+:- consult('certeza.pl').
 
 % ============================================================
 % INFERENCIA PRINCIPAL - Parte A (regras manuais)
@@ -45,6 +46,24 @@ inferir_ml(Resultado) :-
     encaminhamento_ml(Resultado), !.
 
 inferir_ml(sem_resultado).
+
+% ============================================================
+% INFERENCIA COM INCERTEZA - P1MAX
+%
+% Devolve o resultado E o grau de certeza associado.
+% A certeza e definida no ficheiro certeza.pl com base
+% no protocolo clinico SNS24.
+%
+% Uso: inferir_com_certeza(Resultado, Certeza)
+%   Resultado - o encaminhamento determinado
+%   Certeza   - valor entre 0.0 e 1.0
+% ============================================================
+
+inferir_com_certeza(Resultado, Certeza) :-
+    encaminhamento(Resultado), !,
+    calcular_certeza(Resultado, Certeza).
+
+inferir_com_certeza(sem_resultado, 0.0).
 
 % ============================================================
 % EXPLICACAO - P1MAX (requisito opcional)
@@ -107,7 +126,7 @@ descricao_facto(desidratacao,
 descricao_facto(sinais_meningite,
     'Tem sinais de meningite (cefaleia, rigidez, fotofobia ou manchas)').
 descricao_facto(dispneia,
-    'Tem muita falta de ar ou dificuldade aguda em respirar').
+    'Tem falta de ar ou dificuldade em respirar (dispneia)').
 descricao_facto(obstrucao_via_aerea,
     'Sente a garganta a fechar ou a lingua inchada').
 descricao_facto(respiracao_ruidosa,
@@ -191,7 +210,7 @@ mostrar_regra(adr_su) :-
     ; sintoma(sinais_meningite) ->
         write('  Febre com sinais de meningite.')
     ; sintoma(dispneia) ->
-        write('  Dificuldade respiratoria grave.')
+        write('  Dificuldade respiratoria ou falta de ar.')
     ; sintoma(respiracao_ruidosa) ->
         write('  Respiracao ruidosa, retracoes ou pieira.')
     ; sintoma(condicao_risco) ->
